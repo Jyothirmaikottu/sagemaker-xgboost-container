@@ -48,7 +48,7 @@ WORKER_STAY_ALIVE_CHECK_FREQ_SEC = 10
 SUPPORTED_TRAINING_CONTENT_TYPES = {CSV, PARQUET}
 
 NON_GPU_ERROR_MSG = (
-    "Dask training is only available for `gpu_hist` training on GPU instances."
+    "Dask training is only available for `hist` tree_method on GPU instances."
 )
 PIPE_MODE_ERROR_MSG = (
     "Dask training is not supported for pipe mode input. Please use File mode."
@@ -96,6 +96,10 @@ def run_training_with_dask(
     checkpoint_dir: str,
     num_gpus: int,
 ):
+    # XGBoost 3.2.0 uses device=cuda instead of gpu_hist tree method
+    if num_gpus > 0:
+        hyperparameters["device"] = "cuda"
+
     scheduler_host = sm_hosts[0]
     is_scheduler_host = current_host == scheduler_host
     scheduler_host_ip = get_host_ip(scheduler_host)
