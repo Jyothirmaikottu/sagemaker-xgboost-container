@@ -19,7 +19,7 @@ from sagemaker_xgboost_container.constants.xgb_constants import (
 
 
 def initialize(metrics):
-    @hpv.range_validator(["auto", "exact", "approx", "hist", "gpu_hist"])
+    @hpv.range_validator(["auto", "exact", "approx", "hist"])
     def tree_method_range_validator(CATEGORIES, value):
         return value in CATEGORIES
 
